@@ -459,6 +459,29 @@ window.addEventListener('message',function(evento){
   }
 });
 
+function calcularResultadoLocal(respostasAtuais) {
+  const pontos={A:0,B:50,C:100};
+  const clareza=(pontos[respostasAtuais[0]]+pontos[respostasAtuais[1]])/2;
+  const posicionamento=(pontos[respostasAtuais[2]]+pontos[respostasAtuais[3]])/2;
+  const valor=(pontos[respostasAtuais[4]]+pontos[respostasAtuais[5]])/2;
+  const movimento=(pontos[respostasAtuais[6]]+pontos[respostasAtuais[7]])/2;
+  const pontuacao=Math.round((clareza+posicionamento+valor+movimento)/4);
+  let perfil,mensagem;
+  if(pontuacao<40) {
+    perfil='O Valor Ainda Invisível';
+    mensagem='Você possui experiências e competências que ainda não estão sendo comunicadas com toda a clareza que merecem. Seu próximo passo é reconhecer o que torna sua trajetória singular e transformar isso em uma mensagem consistente.';
+  } else if(pontuacao<75) {
+    perfil='O Potencial em Construção';
+    mensagem='Você já reconhece parte do seu diferencial, mas ainda existe uma distância entre o valor que entrega e a forma como ele é percebido. O próximo passo é fortalecer suas escolhas de posicionamento e dar consistência à sua comunicação.';
+  } else {
+    perfil='O Posicionamento em Movimento';
+    mensagem='Você demonstra uma boa percepção sobre seu diferencial e já movimenta elementos importantes do seu posicionamento. O desafio agora é transformar essa clareza em presença consistente, reconhecimento e oportunidades concretas.';
+  }
+  const notas={'Clareza':clareza,'Posicionamento':posicionamento,'Percepção de Valor':valor,'Movimento':movimento};
+  const prioridade=Object.keys(notas).sort((a,b)=>notas[a]-notas[b])[0];
+  return {perfil,mensagem,clareza,posicionamento,valor,movimento,pontuacao,prioridade,emailEnviado:null};
+}
+
 function enviar(evento) {
   evento.preventDefault();
 
@@ -511,8 +534,12 @@ function enviar(evento) {
   formulario.submit();
   formulario.remove();
 
-  document.getElementById('erro').textContent=
-    'Enviando seu diagnóstico. Se esta etapa não avançar, tente novamente.';
+  // O Apps Script recebe o formulário, mas seu iframe nem sempre consegue
+  // enviar a confirmação de volta ao navegador. O resultado é calculado
+  // localmente com as mesmas regras do servidor, sem afirmar envio confirmado.
+  const resultadoLocal=calcularResultadoLocal(dados.respostas);
+  apresentarResultado(resultadoLocal);
+  mostrar('resultado');
 }
 
 function apresentarResultado(resultado){
@@ -520,7 +547,7 @@ function apresentarResultado(resultado){
     resultado.emailEnviado===true
       ?'Seu relatório personalizado foi enviado por e-mail.'
       :(resultado.avisoEmail||
-        'Seu resultado está disponível nesta tela. Não foi possível confirmar o envio do relatório por e-mail.');
+        'Seu resultado foi calculado nesta página. Solicitamos o envio do relatório por e-mail, mas a confirmação automática ainda não está disponível. Se não receber a mensagem, confira também Spam e Promoções.');
 
   document.getElementById('perfil').textContent=resultado.perfil;
   document.getElementById('mensagem').textContent=resultado.mensagem;
