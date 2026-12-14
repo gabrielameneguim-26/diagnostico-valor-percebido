@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #1C1C3C;
+      --pink: #A43F63;
+      --teal: #8DBEBE;
+      --beige: #F2E6D8;
+      --gold: #C9A86A;
+      --graphite: #333333;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--beige);
+      color: var(--navy);
+      font-family: 'DM Sans', Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    .brand {
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 46px;
+    }
+
+    .brand span { color: var(--pink); }
+
+    .card {
+      background: var(--white);
+      padding: clamp(28px, 6vw, 64px);
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 16px 60px rgba(28,28,60,.07);
+    }
+
+    .eyebrow {
+      color: var(--pink);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0 0 24px;
+    }
+
+    h1 { font-size: clamp(36px, 7vw, 58px); }
+    h2 { font-size: clamp(28px, 5vw, 42px); }
+
+    p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .accent { color: var(--pink); }
+
+    .btn {
+      display: inline-block;
+      background: var(--navy);
+      color: white;
+      border: 0;
+      padding: 17px 28px;
+      font: 700 12px 'DM Sans', sans-serif;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+
+    .btn:hover {
+      background: var(--pink);
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 1px solid #ccc;
+    }
+
+    .btn-outline:hover { color: white; }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .hidden { display: none !important; }
+
+    .progress-track {
+      height: 4px;
+      background: #EDE9E4;
+      margin: 22px 0 40px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: var(--pink);
+      transition: width .3s;
+    }
+
+    .question-count {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #777;
+    }
+
+    .option {
+      display: block;
+      width: 100%;
+      padding: 19px 20px;
+      margin: 12px 0;
+      background: #FAF8F5;
+      border: 1px solid #E9E4DF;
+      text-align: left;
+      color: var(--graphite);
+      font: 15px/1.6 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .option:hover { border-color: var(--pink); }
+
+    .option.selected {
+      background: #F9EDF1;
+      border-color: var(--pink);
+      box-shadow: inset 4px 0 var(--pink);
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 24px 0 8px;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #DCD7D2;
+      border-radius: 0;
+      font: 15px 'DM Sans', sans-serif;
+      outline-color: var(--pink);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 24px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .check-row input {
+      margin-top: 4px;
+      accent-color: var(--pink);
+    }
+
+    .privacy-notice {
+      margin-top: 24px;
+      padding: 20px 22px;
+      background: #FAF8F5;
+      border-left: 3px solid var(--gold);
+    }
+
+    .privacy-notice p {
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 0 0 10px;
+      color: #666;
+    }
+
+    .privacy-notice p:last-child { margin-bottom: 0; }
+
+    .privacy-notice .privacy-title {
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .privacy-notice a,
+    .footer a {
+      color: var(--pink);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .result-hero {
+      background: var(--navy);
+      color: white;
+      padding: 30px;
+      margin: 30px 0;
+    }
+
+    .result-hero h2 { color: white; }
+    .result-hero p { color: #E5E4EF; }
+
+    .score-row { margin: 20px 0; }
+
+    .score-title {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .score-track {
+      height: 8px;
+      background: #EDE9E4;
+    }
+
+    .score-fill {
+      height: 100%;
+      background: var(--teal);
+    }
+
+    .priority {
+      background: var(--beige);
+      padding: 24px;
+      margin: 30px 0;
+    }
+
+    .priority strong { color: var(--navy); }
+
+    .small-note {
+      font-size: 12px;
+      line-height: 1.7;
+      color: #777;
+    }
+
+    .error {
+      color: #A02040;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 36px;
+      color: #777;
+      font-size: 11px;
+      letter-spacing: 1px;
+      line-height: 2;
+    }
+
+    @media (max-width: 520px) {
+      .shell { padding: 24px 14px 50px; }
+      .brand { margin-bottom: 26px; }
+      .card { padding: 30px 22px; }
+      .btn { width: 100%; text-align: center; }
+      .actions { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="shell">
+    <div class="brand">GBM <span>STRATEGY & BRANDING</span></div>
+
+    <!-- ABERTURA -->
+    <section id="intro" class="card">
+      <div class="eyebrow">Prévia de testes · Diagnóstico estratégico</div>
+
+      <h1>Seu valor está sendo <span class="accent">percebido?</span></h1>
+
+      <p>
+        Você pode ter experiência, repertório e resultados.
+        Mas será que as pessoas reconhecem tudo aquilo
+        que você realmente entrega?
+      </p>
+
+      <p>
+        Em poucos minutos, descubra como está sua percepção
+        de valor em quatro dimensões essenciais:
+        clareza, posicionamento, percepção de valor e movimento.
+      </p>
+
+      <div class="actions">
+        <button class="btn" onclick="iniciar()">
+          Iniciar meu diagnóstico →
+        </button>
+      </div>
+
+      <p class="small-note">
+        8 perguntas · Aproximadamente 3 minutos · Nesta prévia, sem coleta de dados
+      </p>
+    </section>
+
+    <!-- PERGUNTAS -->
+    <section id="quiz" class="card hidden">
+      <div class="question-count" id="contador"></div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progresso"></div>
+      </div>
+
+      <div class="eyebrow" id="categoria"></div>
+      <h2 id="pergunta"></h2>
+
+      <div id="alternativas"></div>
+
+      <div class="actions">
+        <button class="btn btn-outline" onclick="voltar()">
+          Voltar
+        </button>
+
+        <button
+          class="btn"
+          id="proxima"
+          onclick="avancar()"
+          disabled
+        >
+          Continuar →
+        </button>
+      </div>
+    </section>
+
+    <!-- VERSÃO DE TESTE: NÃO COLETA DADOS -->
+    <section id="captura" class="card hidden">
+      <div class="eyebrow">Prévia do diagnóstico</div>
+      <h2>Você concluiu as oito perguntas.</h2>
+      <p>Esta é uma versão de testes para validar a abertura no navegador do Instagram. O envio de respostas e o relatório por e-mail ainda não estão habilitados neste endereço.</p>
+      <div class="actions"><button class="btn btn-outline" onclick="voltarCaptura()">Voltar às perguntas</button></div>
+    </section>
+
+    <!-- RESULTADO -->
+    <section id="resultado" class="card hidden">
+      <div class="eyebrow">Seu Mapa de Valor Percebido</div>
+
+      <h1>
+        Existe valor na sua trajetória.
+        <span class="accent">Vamos torná-lo visível.</span>
+      </h1>
+
+      <div class="result-hero">
+        <div class="eyebrow" style="color:#8DBEBE;">
+          Seu perfil
+        </div>
+
+        <h2 id="perfil"></h2>
+        <p id="mensagem"></p>
+      </div>
+
+      <h2>Suas quatro dimensões</h2>
+      <div id="pontuacoes"></div>
+
+      <div class="priority">
+        <strong id="prioridade"></strong>
+        <p id="conselho"></p>
+      </div>
+
+      <p id="avisoRelatorio" aria-live="polite">
+        Estamos verificando o envio do seu relatório.
+      </p>
+
+      <p>
+        Este diagnóstico é um ponto de partida para
+        observar sua trajetória e tomar decisões mais
+        intencionais sobre seu posicionamento.
+      </p>
+
+      <h2>Continue seu movimento</h2>
+
+      <p>
+        O <strong>Movimento do Olhar Estratégico</strong>
+        reúne 19 exercícios e 4 ferramentas para transformar
+        percepção em clareza, posicionamento e ação.
+      </p>
+
+      <div class="actions">
+        <a
+          class="btn"
+          href="https://pay.hotmart.com/U107544600S?off=pc4lq0m0"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Conhecer o guia →
+        </a>
+      </div>
+
+      <p class="small-note">
+        Este diagnóstico é uma ferramenta de reflexão e
+        autopercepção, não uma avaliação psicológica validada.
+      </p>
+    </section>
+
+    <div class="footer">
+      © GBM STRATEGY & BRANDING · OLHAR ESTRATÉGICO
+      <br>
+      <span>Versão de teste · Nenhum dado pessoal é coletado</span>
+    </div>
+  </main>
+
+  <script>
+    const perguntas = [
+      {
+        categoria: '01 · Clareza',
+        texto: 'Se alguém perguntasse hoje qual é o seu principal diferencial profissional, como você responderia?',
+        opcoes: [
+          'Tenho dificuldade para definir o que me diferencia.',
+          'Consigo apontar algumas qualidades, mas ainda não tenho uma resposta clara.',
+          'Sei explicar com clareza o que me torna diferente e por quê.'
+        ]
+      },
+      {
+        categoria: '01 · Clareza',
+        texto: 'O quanto você reconhece os padrões de valor presentes na sua trajetória?',
+        opcoes: [
+          'Ainda não consigo conectar minhas experiências a um diferencial.',
+          'Percebo algumas conexões, mas não sei como transformá-las em posicionamento.',
+          'Reconheço o que minhas experiências revelam sobre meu valor.'
+        ]
+      },
+      {
+        categoria: '02 · Posicionamento',
+        texto: 'Quando alguém encontra seu perfil profissional, entende pelo que você deseja ser reconhecido?',
+        opcoes: [
+          'Acredito que minha comunicação ainda não deixa isso claro.',
+          'Em parte, mas minha mensagem muda bastante dependendo do contexto.',
+          'Sim, existe uma ideia central consistente na minha comunicação.'
+        ]
+      },
+      {
+        categoria: '02 · Posicionamento',
+        texto: 'Como você avalia a consistência da sua presença profissional?',
+        opcoes: [
+          'Minha comunicação é dispersa ou pouco frequente.',
+          'Tenho boas iniciativas, mas ainda falta direção e continuidade.',
+          'Minha presença comunica de forma consistente o posicionamento que escolhi.'
+        ]
+      },
+      {
+        categoria: '03 · Percepção de Valor',
+        texto: 'Ao apresentar seu trabalho, você consegue demonstrar o impacto das suas entregas?',
+        opcoes: [
+          'Costumo falar mais das tarefas que realizo do que dos resultados.',
+          'Às vezes mostro resultados, mas nem sempre traduzo seu valor.',
+          'Apresento com clareza os problemas que resolvo e o impacto que gero.'
+        ]
+      },
+      {
+        categoria: '03 · Percepção de Valor',
+        texto: 'Como você percebe o reconhecimento do mercado em relação ao seu trabalho?',
+        opcoes: [
+          'Sinto que meu valor é pouco percebido ou reconhecido.',
+          'Recebo reconhecimento, mas ele ainda não corresponde ao que entrego.',
+          'Percebo uma relação consistente entre o valor que entrego e o reconhecimento que recebo.'
+        ]
+      },
+      {
+        categoria: '04 · Movimento',
+        texto: 'Com que frequência você transforma suas ideias de posicionamento em ações concretas?',
+        opcoes: [
+          'Penso muito sobre isso, mas raramente coloco em prática.',
+          'Faço alguns movimentos, porém sem regularidade.',
+          'Tenho ações frequentes e intencionais para fortalecer minha presença.'
+        ]
+      },
+      {
+        categoria: '04 · Movimento',
+        texto: 'Se você identificasse hoje uma oportunidade de tornar seu trabalho mais visível, como agiria?',
+        opcoes: [
+          'Provavelmente adiaria por insegurança ou falta de clareza.',
+          'Tentaria aproveitar, mas precisaria organizar melhor meus próximos passos.',
+          'Tomaria uma decisão e definiria uma ação concreta para avançar.'
+        ]
+      }
+    ];
+
+    const letras = ['A', 'B', 'C'];
+    const respostas = Array(8).fill(null);
+
+    let atual = 0;
+    let enviando = false;
+
+    function mostrar(id) {
+      ['intro', 'quiz', 'captura', 'resultado'].forEach(secao => {
+        document
+          .getElementById(secao)
+          .classList.toggle('hidden', secao !== id);
+      });
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    function iniciar() {
+      atual = 0;
+      renderizarPergunta();
+      mostrar('quiz');
+    }
+
+    function renderizarPergunta() {
+      const pergunta = perguntas[atual];
+
+      document.getElementById('contador').textContent =
+        `PERGUNTA ${atual + 1} DE ${perguntas.length}`;
+
+      document.getElementById('progresso').style.width =
+        `${((atual + 1) / perguntas.length) * 100}%`;
+
+      document.getElementById('categoria').textContent =
+        pergunta.categoria;
+
+      document.getElementById('pergunta').textContent =
+        pergunta.texto;
+
+      const container = document.getElementById('alternativas');
+      container.innerHTML = '';
+
+      pergunta.opcoes.forEach((texto, indice) => {
+        const letra = letras[indice];
+        const botao = document.createElement('button');
+
+        botao.type = 'button';
+        botao.className = 'option';
+        botao.textContent = `${letra}. ${texto}`;
+
+        if (respostas[atual] === letra) {
+          botao.classList.add('selected');
+        }
+
+        botao.addEventListener('click', () => {
+          respostas[atual] = letra;
+          renderizarPergunta();
+        });
+
+        container.appendChild(botao);
+      });
+
+      document.getElementById('proxima').disabled =
+        !respostas[atual];
+
+      document.getElementById('proxima').textContent =
+        atual === perguntas.length - 1
+          ? 'Ver meu diagnóstico →'
+          : 'Continuar →';
+    }
+
+    function avancar() {
+      if (!respostas[atual]) return;
+
+      if (atual === perguntas.length - 1) {
+        mostrar('captura');
+        return;
+      }
+
+      atual++;
+      renderizarPergunta();
+    }
+
+    function voltar() {
+      if (atual === 0) {
+        mostrar('intro');
+        return;
+      }
+
+      atual--;
+      renderizarPergunta();
+    }
+
+    function voltarCaptura() {
+      atual = perguntas.length - 1;
+      renderizarPergunta();
+      mostrar('quiz');
+    }
+
+    function abrirPrivacidade(evento) {
+      evento.preventDefault();
+
+      google.script.run
+        .withSuccessHandler(url => {
+          if (!url) {
+            alert('A política de privacidade está temporariamente indisponível.');
+            return;
+          }
+
+          window.open(
+            url + '?pagina=privacidade',
+            '_blank',
+            'noopener,noreferrer'
+          );
+        })
+        .withFailureHandler(() => {
+          alert('Não foi possível abrir a política de privacidade.');
+        })
+        .obterUrlAplicativo();
+    }
+
+    function enviar(evento) {
+      evento.preventDefault();
+
+      if (enviando) return;
+
+      if (respostas.some(resposta => !resposta)) {
+        document.getElementById('erro').textContent =
+          'Responda todas as perguntas antes de continuar.';
+        return;
+      }
+
+      const dados = {
+        nome: document.getElementById('nome').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        consentimentoMarketing:
+          document.getElementById('marketing').checked,
+        respostas: [...respostas]
+      };
+
+      enviando = true;
+
+      const botao = document.getElementById('enviarBtn');
+      botao.disabled = true;
+      botao.textContent = 'Preparando seu mapa...';
+
+      document.getElementById('erro').textContent = '';
+
+      google.script.run
+        .withSuccessHandler(resultado => {
+          enviando = false;
+          apresentarResultado(resultado);
+          mostrar('resultado');
+        })
+        .withFailureHandler(erro => {
+          enviando = false;
+          botao.disabled = false;
+          botao.textContent = 'Revelar meu resultado →';
+
+          document.getElementById('erro').textContent =
+            erro && erro.message
+              ? erro.message
+              : 'Não foi possível concluir. Tente novamente.';
+        })
+        .salvarDiagnostico(dados);
+    }
+
+    function apresentarResultado(resultado) {
+      document.getElementById('avisoRelatorio').textContent =
+        resultado.emailEnviado === true
+          ? 'Seu relatório personalizado foi enviado por e-mail.'
+          : (
+              resultado.avisoEmail ||
+              'Seu resultado está disponível nesta tela. ' +
+              'Não foi possível confirmar o envio do relatório por e-mail.'
+            );
+
+      document.getElementById('perfil').textContent =
+        resultado.perfil;
+
+      document.getElementById('mensagem').textContent =
+        resultado.mensagem;
+
+      const dimensoes = [
+        ['Clareza', resultado.clareza],
+        ['Posicionamento', resultado.posicionamento],
+        ['Percepção de Valor', resultado.valor],
+        ['Movimento', resultado.movimento]
+      ];
+
+      const container = document.getElementById('pontuacoes');
+      container.innerHTML = '';
+
+      dimensoes.forEach(([nome, nota]) => {
+        const linha = document.createElement('div');
+        linha.className = 'score-row';
+
+        const titulo = document.createElement('div');
+        titulo.className = 'score-title';
+
+        const nomeSpan = document.createElement('span');
+        nomeSpan.textContent = nome;
+
+        const notaSpan = document.createElement('span');
+        notaSpan.textContent = `${nota}/100`;
+
+        titulo.append(nomeSpan, notaSpan);
+
+        const trilha = document.createElement('div');
+        trilha.className = 'score-track';
+
+        const preenchimento = document.createElement('div');
+        preenchimento.className = 'score-fill';
+        preenchimento.style.width = `${nota}%`;
+
+        trilha.appendChild(preenchimento);
+        linha.append(titulo, trilha);
+        container.appendChild(linha);
+      });
+
+      document.getElementById('prioridade').textContent =
+        `Seu próximo ponto de atenção: ${resultado.prioridade}`;
+
+      const conselhos = {
+        'Clareza':
+          'Identifique três resultados que você já gerou e observe qual diferencial conecta essas experiências.',
+
+        'Posicionamento':
+          'Escolha uma ideia central pela qual deseja ser reconhecido e avalie se ela está presente na sua comunicação.',
+
+        'Percepção de Valor':
+          'Ao apresentar seu trabalho, evidencie os problemas que resolve e as transformações que gera.',
+
+        'Movimento':
+          'Defina uma ação concreta para os próximos sete dias que torne seu valor mais visível.'
+      };
+
+      document.getElementById('conselho').textContent =
+        conselhos[resultado.prioridade] || '';
+    }
+  </script>
+</body>
+</html>
