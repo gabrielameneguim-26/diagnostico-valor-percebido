@@ -83,7 +83,7 @@ formularioCaptura.addEventListener('submit',function(evento){
     const botao=document.getElementById('enviar');
     botao.disabled=true;
     botao.textContent='SOLICITAÇÃO ENCAMINHADA';
-    status.textContent='Solicitação encaminhada para processamento. Confira seu e-mail para receber o material. A confirmação do registro e do e-mail será verificada no teste.';
+    status.textContent='Sua solicitação foi encaminhada. Confira sua caixa de entrada e a pasta de spam para receber o material. Você também pode abrir o PDF pelo botão abaixo.';
     document.getElementById('acessoPdf').hidden=false;
     document.getElementById('acessoPdf').scrollIntoView({behavior:'smooth',block:'nearest'});
   }catch(erro){
