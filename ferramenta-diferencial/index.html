@@ -40,18 +40,58 @@ main{padding:75px 0 95px}.intro{text-align:center;margin:0 auto 46px;max-width:7
 <label class="field" for="email">Seu melhor e-mail</label><input required type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" maxlength="254">
 <label class="opt"><input type="checkbox" id="marketing" name="marketing"><span>Quero receber conteúdos e novidades da GBM Strategy & Branding por e-mail. <strong>Opcional.</strong></span></label>
 <button class="primary" type="submit" id="enviar">DOWNLOAD DA FERRAMENTA GRATUITA</button>
-<div class="notice" id="status" role="status" aria-live="polite">Estamos finalizando a ativação do formulário. O cadastro e o envio automático do PDF ainda não estão disponíveis.</div>
+<div class="notice" id="status" role="status" aria-live="polite">Preencha seus dados para solicitar o PDF. O envio é feito pelo serviço da GBM.</div><div id="acessoPdf" hidden style="margin-top:18px;padding:22px;background:#f0f8f7;border-left:3px solid #8DBEBE"><strong style="display:block;margin-bottom:12px">Sua ferramenta está disponível!</strong><p class="note" style="margin:0 0 15px">A solicitação foi encaminhada. Confira sua caixa de entrada e a pasta de spam. A confirmação do envio do e-mail não está disponível nesta página.</p><a class="primary" href="GBM_Seu_Diferencial_Em_Uma_Frase_FINAL.pdf" target="_blank" rel="noopener noreferrer" style="text-align:center;background:#1C1C3C;border-color:#1C1C3C">ABRIR MINHA FERRAMENTA EM PDF</a></div>
 <p class="note">Ao solicitar a ferramenta, você concorda com o tratamento dos dados para envio do material. Consulte a <a href="privacidade.html" style="color:var(--pink)">Política de Privacidade</a>.</p>
 </form></div></section>
 </main>
 <footer class="wrap footer"><small>© GBM STRATEGY & BRANDING · OLHAR ESTRATÉGICO</small><a href="privacidade.html">Política de Privacidade</a></footer>
+<iframe name="gbmPdfEnvio" title="Envio do cadastro" style="display:none" aria-hidden="true"></iframe>
 <script>
 'use strict';
-// A landing page foi preparada, mas não recolhe dados antes de um endpoint
-// de captura independente ser configurado e verificado.
-document.getElementById('formCaptura').addEventListener('submit',function(ev){
-  ev.preventDefault();
-  document.getElementById('status').textContent='O cadastro ainda está em configuração. Não coletamos seus dados nesta tentativa. Volte em breve.';
+const GBM_PDF_ENDPOINT='https://script.google.com/macros/s/AKfycbzDi5tt4ZIUWNOQKbwbCjnbs5aBa0xpLvjJ67dEBXhjMD7KTDbPOEfeS5rifn70_6wB/exec';
+let cadastroEnviado=false;
+const formularioCaptura=document.getElementById('formCaptura');
+formularioCaptura.addEventListener('submit',function(evento){
+  evento.preventDefault();
+  if(cadastroEnviado)return;
+  const nome=document.getElementById('nome').value.trim();
+  const email=document.getElementById('email').value.trim().toLowerCase();
+  const status=document.getElementById('status');
+  if(nome.length<2||nome.length>120){
+    status.textContent='Por favor, informe seu nome completo ou como prefere ser chamado(a).';
+    document.getElementById('nome').focus();return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254){
+    status.textContent='Por favor, informe um endereço de e-mail válido.';
+    document.getElementById('email').focus();return;
+  }
+  const dados={nome,email,consentimentoMarketing:document.getElementById('marketing').checked,website:''};
+  const postForm=document.createElement('form');
+  postForm.method='POST';
+  postForm.action=GBM_PDF_ENDPOINT;
+  postForm.target='gbmPdfEnvio';
+  postForm.style.display='none';
+  const payload=document.createElement('input');
+  payload.type='hidden';
+  payload.name='payload';
+  payload.value=JSON.stringify(dados);
+  postForm.appendChild(payload);
+  document.body.appendChild(postForm);
+  try{
+    postForm.submit();
+    cadastroEnviado=true;
+    const botao=document.getElementById('enviar');
+    botao.disabled=true;
+    botao.textContent='SOLICITAÇÃO ENCAMINHADA';
+    status.textContent='Solicitação encaminhada para processamento. Confira seu e-mail para receber o material. A confirmação do registro e do e-mail será verificada no teste.';
+    document.getElementById('acessoPdf').hidden=false;
+    document.getElementById('acessoPdf').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(erro){
+    console.error('Falha ao encaminhar formulário:',erro);
+    status.textContent='Não foi possível encaminhar a solicitação. Confira sua conexão e tente novamente.';
+  }finally{
+    postForm.remove();
+  }
 });
 </script>
 </body></html>
